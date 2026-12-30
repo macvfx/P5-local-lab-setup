@@ -327,6 +327,39 @@ pinned version instead:
 ./scripts/create-instances.sh 2 8.0.5
 ```
 
+### Running P5 8.0.6 and 8.0.7 side by side
+
+Both versions are pinned in `versions/`. The default is still 8.0.6
+(`versions/CURRENT`), so name 8.0.7 to use it:
+
+```sh
+./scripts/download-vendor-image.sh 8.0.7
+./scripts/build-image.sh 8.0.7
+./scripts/create-instance.sh p5-cmp-807 20011 29012 8.0.7
+./scripts/smoke-test.sh p5-cmp-807 20011 29012
+```
+
+Leave the version out, or give `8.0.6`, for an 8.0.6 instance on other ports.
+The two versions have separate images, and `list-p5-versions.sh` shows both.
+The ContainerManager template always uses 8.0.6.
+
+### Keeping an older P5 version
+
+Archiware may remove a download after a newer release, and this repository
+doesn't include the P5 files. Keep your own copy of each
+`vendor/awpst<version>-container.tar`, for example on a backup drive.
+
+To use a copy later, put it back in `vendor/` under the same name, then run:
+
+```sh
+./scripts/download-vendor-image.sh 8.0.6
+./scripts/build-image.sh 8.0.6
+```
+
+When the file is already there, the download script downloads nothing and only
+checks its size and checksums. Images that are already built keep working
+without it.
+
 ### See what exists and what is free next
 
 Both single-instance scripts can show what is already created and suggest
